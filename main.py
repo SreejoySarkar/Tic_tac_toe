@@ -140,7 +140,22 @@ def reset_game():
 
 # --- UI Setup ---
 st.title("Tic-Tac-Toe ULTIMATE")
-
+# --- Custom CSS to force a 3x3 grid on mobile ---
+st.markdown("""
+    <style>
+        /* Force the horizontal block to stay as a row */
+        [data-testid="stHorizontalBlock"] {
+            flex-direction: row !important;
+            flex-wrap: nowrap !important;
+        }
+        /* Force each column to take up exactly 1/3 of the space */
+        [data-testid="column"] {
+            width: 33.33% !important;
+            flex: 1 1 33.33% !important;
+            min-width: 0 !important;
+        }
+    </style>
+""", unsafe_allow_html=True)
 # --- Sidebar: Settings & Leaderboard ---
 with st.sidebar:
     st.header("⚙️ Players")
@@ -236,4 +251,5 @@ for row in range(3):
 st.write("---")
 if st.button("Play Again", type="primary"):
     reset_game()
+
     st.rerun()
